@@ -13,6 +13,17 @@ Check cells print **PASSED** or **TRY AGAIN** with a hint, so you know when you'
 | 3. Silver to gold | Star schema with Unknown rows; totals that reconcile | 30 min | [Colab](https://colab.research.google.com/github/dataagentsai/cde-labs/blob/main/labs/03_silver_to_gold.ipynb) |
 | 4. Maintenance and cost | Small files, OPTIMIZE, history, time travel, VACUUM; what drives the bill | 25 min | [Colab](https://colab.research.google.com/github/dataagentsai/cde-labs/blob/main/labs/04_maintenance_and_cost.ipynb) |
 
+## Module: Spark performance, measured (mid-level)
+
+No data to download: each lab generates its own with `spark.range`.
+
+| Lab | What you do | Time | Open |
+|---|---|---|---|
+| 1. Read the plan | Narrow vs wide steps; find and count shuffles (`Exchange`) | 25 min | [Colab](https://colab.research.google.com/github/dataagentsai/cde-labs/blob/main/labs/spark_01_read_the_plan.ipynb) |
+| 2. Joins | Shuffle join vs broadcast join: plans, times, same answer | 25 min | [Colab](https://colab.research.google.com/github/dataagentsai/cde-labs/blob/main/labs/spark_02_joins.ipynb) |
+| 3. Skew | Measure max/median partition size, salt the hot key, two-step aggregation | 30 min | [Colab](https://colab.research.google.com/github/dataagentsai/cde-labs/blob/main/labs/spark_03_skew.ipynb) |
+| 4. Files and partitions | 200 small files vs 4; partition pruning proven by the files read | 25 min | [Colab](https://colab.research.google.com/github/dataagentsai/cde-labs/blob/main/labs/spark_04_files_and_partitions.ipynb) |
+
 Each lab starts cold: if an earlier lab's tables are missing, a catch-up step rebuilds them. You can do them in any order.
 
 ## Run on Databricks Free Edition
@@ -34,9 +45,9 @@ Click a Colab link above. The first cell installs Spark 3.5 and Delta 3.2 (about
 
 ## For maintainers
 
-- Notebooks are generated: edit `tools/build_notebooks.py`, then run `python3 tools/build_notebooks.py`.
+- Notebooks are generated: edit `tools/build_notebooks.py` (sources to gold) or `tools/build_spark_notebooks.py` (Spark), then run them.
 - Test every lab in a fresh folder with `LAB_WORKDIR=<empty dir> python tools/run_all.py` (needs pyspark 3.5, delta-spark 3.2, nbclient and Java). If `SPARK_HOME` points at another Spark, unset it first.
 
-**Tested:** all four labs pass on Spark 3.5.1 + Delta 3.2.0 (the Colab setup), run in order and each from a cold start. Databricks Free Edition run: pending.
+**Tested:** all eight labs pass on Spark 3.5.1 + Delta 3.2.0 (the Colab setup), each from a cold start; the sources-to-gold labs also in order. Databricks Free Edition run: pending.
 
 Licence: Apache 2.0.

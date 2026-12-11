@@ -23,12 +23,12 @@ def code(s):
     return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s.strip("\n")}
 
 
-def header(n, slug, title, minutes, goal, steps):
+def header(n, slug, title, minutes, goal, steps, module="From sources to gold on Databricks"):
     colab = f"https://colab.research.google.com/github/{REPO}/blob/main/labs/{slug}.ipynb"
     return md(f"""
 # Lab {n}: {title}
 
-**Module:** From sources to gold on Databricks · **Level:** Mid-level · **Time:** about {minutes} minutes
+**Module:** {module} · **Level:** Mid-level · **Time:** about {minutes} minutes
 
 **Goal:** {goal}
 
@@ -594,7 +594,9 @@ def write(name, cells):
     print("wrote labs/" + name + ".ipynb")
 
 
-write("01_land_to_bronze", lab1)
-write("02_bronze_to_silver", lab2)
-write("03_silver_to_gold", lab3)
-write("04_maintenance_and_cost", lab4)
+
+if __name__ == "__main__":
+    write("01_land_to_bronze", lab1)
+    write("02_bronze_to_silver", lab2)
+    write("03_silver_to_gold", lab3)
+    write("04_maintenance_and_cost", lab4)
