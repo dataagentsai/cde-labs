@@ -26,6 +26,18 @@ No data to download: each lab generates its own with `spark.range`.
 
 Each lab starts cold: if an earlier lab's tables are missing, a catch-up step rebuilds them. You can do them in any order.
 
+## Module: Python for data work (newcomer)
+
+Plain Python, pandas and DuckDB: no Spark, no cluster. Runs on Colab, on Databricks or on a laptop.
+Some cells are left for you to fill in; the check cell under each one says PASSED or TRY AGAIN.
+
+| Lab | What you do | Time | Open |
+|---|---|---|---|
+| 1. Read a file and look at it | `read_csv`, shape and types, filter, sort, `merge`, `groupby` | 25 min | [Colab](https://colab.research.google.com/github/dataagentsai/cde-labs/blob/main/labs/py_01_read_and_look.ipynb) |
+| 2. Clean the mess | Read as text, find duplicates, bad numbers, bad dates and orphans; quarantine with reasons; keep the latest version | 35 min | [Colab](https://colab.research.google.com/github/dataagentsai/cde-labs/blob/main/labs/py_02_clean_the_mess.ipynb) |
+| 3. SQL from Python | DuckDB on DataFrames and Parquet; the same revenue two ways | 30 min | [Colab](https://colab.research.google.com/github/dataagentsai/cde-labs/blob/main/labs/py_03_sql_from_python.ipynb) |
+| 4. Tests and a tiny pipeline | A table of test cases, a test that must fail, daily reconciliation checks, an end-to-end run | 35 min | [Colab](https://colab.research.google.com/github/dataagentsai/cde-labs/blob/main/labs/py_04_tests_and_a_pipeline.ipynb) |
+
 ## Run on Databricks Free Edition
 
 1. Sign up free at [databricks.com/learn/free-edition](https://www.databricks.com/learn/free-edition).
@@ -45,9 +57,10 @@ Click a Colab link above. The first cell installs Spark 3.5 and Delta 3.2 (about
 
 ## For maintainers
 
-- Notebooks are generated: edit `tools/build_notebooks.py` (sources to gold) or `tools/build_spark_notebooks.py` (Spark), then run them.
+- Notebooks are generated: edit `tools/build_notebooks.py` (sources to gold), `tools/build_spark_notebooks.py` (Spark) or `tools/build_python_notebooks.py` (Python), then run them.
+- The Python labs have exercise cells, so `tools/test_python_labs.py` fills in worked answers, runs every lab, and also runs each lab unsolved to prove it stops at a check (needs pandas, duckdb, nbclient, ipykernel).
 - Test every lab in a fresh folder with `LAB_WORKDIR=<empty dir> python tools/run_all.py` (needs pyspark 3.5, delta-spark 3.2, nbclient and Java). If `SPARK_HOME` points at another Spark, unset it first.
 
-**Tested:** all eight labs pass on Spark 3.5.1 + Delta 3.2.0 (the Colab setup), each from a cold start; the sources-to-gold labs also in order. Databricks Free Edition run: pending.
+**Tested:** all twelve labs pass on Spark 3.5.1 + Delta 3.2.0 (the Colab setup), each from a cold start; the sources-to-gold labs also in order; the Python labs solved and unsolved on Python 3.15 with pandas 3. Databricks Free Edition run: pending.
 
 Licence: Apache 2.0.
